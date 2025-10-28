@@ -42,17 +42,32 @@ export default function Safaris() {
 
   const closeModal = () => setIsModalOpen(false);
 
-  const handleBooking = async (safariId, name, phone) => {
+ const handleBooking = async (e) => {
+  e.preventDefault();
+  setBookingLoading(true);
+  setBookingError("");
+  setBookingSuccess("");
+
   try {
     const res = await axios.post("http://127.0.0.1:8080/api/bookings/", {
-      safari: safariId,
+      safari: selectedPackage.id,
       name,
       phone,
     });
-    alert("Booking successful!");
+
+    setBookingSuccess("Booking successful!");
+    // Automatically close modal after 2 seconds
+    setTimeout(() => {
+      setIsModalOpen(false);
+      setName("");
+      setPhone("");
+      setBookingSuccess("");
+    }, 1500);
   } catch (err) {
-    console.error(err.response.data); // this will show exactly which field is wrong
-    alert("Booking failed: " + JSON.stringify(err.response.data));
+    console.error("Booking error:", err.response?.data);
+    setBookingError("Booking failed. Please check your details and try again.");
+  } finally {
+    setBookingLoading(false);
   }
 };
 
@@ -120,7 +135,7 @@ export default function Safaris() {
               &times;
             </button>
             <h3 className="text-xl font-bold mb-4 text-center">{selectedPackage.name}</h3>
-            <form onSubmit={handleBooking} className="space-y-4">
+           <form onSubmit={handleBooking} className="space-y-4">
               <div>
                 <label className="block text-gray-700 font-medium mb-1">Name</label>
                 <input

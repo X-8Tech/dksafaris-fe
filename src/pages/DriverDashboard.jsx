@@ -1,4 +1,3 @@
-// src/pages/DriverDashboard.jsx
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { logout } from "../utils/auth";
@@ -62,14 +61,14 @@ export default function DriverDashboard() {
       {/* Header */}
       <div className="flex justify-between items-center mb-8 bg-white/80 backdrop-blur-sm shadow-md rounded-2xl p-4">
         <h2 className="text-3xl font-bold bg-gradient-to-r from-orange-500 to-blue-600 bg-clip-text text-transparent">
-          Driver Dashboard
+          Requested Rides
         </h2>
         <button
-          onClick={logout}
-          className="flex items-center gap-2 bg-red-500 text-white px-4 py-2 rounded-xl font-semibold hover:bg-red-600 hover:scale-[1.03] transition"
+          onClick={() => (window.location.href = "/admin")}
+          className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-xl font-semibold hover:bg-blue-700 hover:scale-[1.03] transition"
         >
-          <LogOut className="w-4 h-4" />
-          Logout
+          <LogOut className="w-4 h-4 rotate-180" />
+          Back to Dashboard
         </button>
       </div>
 

@@ -19,7 +19,7 @@ export default function AdminLogin() {
 
       if (res.status === 200) {
         localStorage.setItem("token", res.data.access);
-        window.location.href = "/driver";
+        window.location.href = "/admin";
       }
     } catch (err) {
       setError("Invalid username or password");

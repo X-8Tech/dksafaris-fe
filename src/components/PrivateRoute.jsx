@@ -20,12 +20,12 @@ const PrivateRoute = ({ children, requireSuperuser = false }) => {
 
   // 🚨 If route requires superuser but user isn’t superuser → redirect to rider
   if (requireSuperuser && !user.is_superuser) {
-    return <Navigate to="/driver" replace />;
+    return <Navigate to="/admin" replace />;
   }
 
   // 🚨 If route is for normal drivers but user IS superuser → send to driver
   if (!requireSuperuser && user.is_superuser) {
-    return <Navigate to="/driver" replace />;
+    return <Navigate to="/admin" replace />;
   }
 
   return children;

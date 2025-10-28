@@ -16,17 +16,17 @@ function SafariPreview() {
         {/* Safari Cards */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 animate-fadeInUp delay-300">
           <SafariCard
-            image="/images/safari-bg.jpg"
+            image="/images/nrb.jpg"
             title="Nairobi National Park"
             description="Experience wildlife right next to the city — where lions meet skyscrapers."
           />
           <SafariCard
-            image="/images/safari-bg.jpg"
+            image="/images/mara.jpg"
             title="Maasai Mara"
             description="Witness the great migration and the vast, untamed beauty of the savannah."
           />
           <SafariCard
-            image="/images/safari-bg.jpg"
+            image="/images/ambo.jpg"
             title="Amboseli Safari"
             description="Journey among elephants with the majestic Mount Kilimanjaro as your backdrop."
           />

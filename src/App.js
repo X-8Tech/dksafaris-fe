@@ -10,6 +10,9 @@ import DriverDashboard from "./pages/DriverDashboard";
 import RiderDashboard from "./pages/RiderDashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import AdminPackages from "./pages/AdminPackages";
+import AdminBookings from "./pages/AdminBookings";
+import AdminDashboard from "./pages/AdminDashboard";
 
 // Utils
 import { isAuthenticated } from "./utils/auth"; // ✅ Create this file
@@ -37,17 +40,40 @@ function App() {
             <Route path="/profile" element={<Profile />} />
             <Route path="/rider" element={<RiderDashboard />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
+            <Route path="/register" element={<Register />} />  
+            <Route path="/driver" element={<DriverDashboard />} />
+
+
+          
 
             {/* 🔐 Protected route */}
             <Route
-              path="/driver"
+              path="/admin"
               element={
                 <ProtectedRoute>
-                  <DriverDashboard />
+                  <AdminDashboard />
                 </ProtectedRoute>
               }
             />
+
+            <Route
+              path="/admin/packages"
+              element={
+                <ProtectedRoute>
+                  <AdminPackages />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route
+              path="/admin/bookings"
+              element={
+                <ProtectedRoute>
+                  <AdminBookings />
+                </ProtectedRoute>
+              }
+            />
+
           </Routes>
         </div>
       </div>

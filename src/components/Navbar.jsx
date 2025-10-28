@@ -43,7 +43,7 @@ function Navbar() {
           <Link to="/rider" className={isActive("/rider")}>
             Booking
           </Link>
-          <Link to="/driver" className={isActive("/driver")}>
+          <Link to="/admin" className={isActive("/admin")}>
             Driver
           </Link>
           <Link to="/safaris" className={isActive("/safaris")}>
@@ -87,9 +87,9 @@ function Navbar() {
             Booking
           </Link>
           <Link
-            to="/driver"
+            to="/admin"
             onClick={() => setIsOpen(false)}
-            className={isActive("/driver")}
+            className={isActive("/admin")}
           >
             Driver
           </Link>
